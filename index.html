@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" x-data="shop()" :class="{ 'dark': dark }">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Webshop</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+
+    <!-- Alpine -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+
+<body class="bg-pink-50 dark:bg-gray-900 transition-colors duration-500">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        
+        <h1 class="text-2xl font-bold tracking-wide">GlowShop</h1>
+
+        <div class="flex items-center gap-6">
+            <input type="text" placeholder="Search products..."
+                class="px-4 py-2 rounded-lg text-black w-64 hidden md:block">
+
+            <span class="font-semibold">🛒 <span x-text="cart.length"></span></span>
+
+            <button @click="dark = !dark"
+                class="bg-white text-purple-600 px-4 py-2 rounded-lg font-semibold hover:bg-gray-200 transition">
+                Toggle
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= OFFER BANNER ================= -->
+<div class="bg-purple-600 text-white text-center py-3 font-semibold">
+    💖 Free Beauty Bag on Orders Over $75 – Limited Time!
+</div>
+
+<div class="max-w-7xl mx-auto p-6">
+
+<!-- ================= MAIN GRID ================= -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+    <!-- PRODUCTS -->
+    <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <template x-for="product in products" :key="product.id">
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md hover:shadow-xl transition">
+                
+            <img :src="product.img" alt="">
+                
+
+                <h2 class="text-lg font-bold text-gray-800 dark:text-white"
+                    x-text="product.name"></h2>
+
+                <p class="text-pink-600 font-semibold mt-2"
+                    x-text="'$' + product.price"></p>
+
+                <button @click="addToCart(product)"
+                    class="mt-4 w-full py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white hover:opacity-90 transition">
+                    Add to Cart
+                </button>
+            </div>
+        </template>
+
+    </div>
+
+    <!-- RIGHT AD PANEL -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 h-fit">
+        
+        <h3 class="text-xl font-bold text-purple-600 mb-4">
+            🌸 Featured Product
+        </h3>
+
+        <img src="51ShW8b6lyL._AC_AA360_.jpg" alt="">
+
+        <p class="text-gray-700 dark:text-gray-300 mb-2 font-semibold">
+            Dove Sheaboter zeep (4 x 90 g)
+        </p>
+
+        <p class="text-purple-600 font-bold mb-4">$8.04</p>
+
+        <button
+            class="w-full py-2 rounded-xl bg-purple-600 text-white hover:bg-purple-700 transition">
+            View Deal
+        </button>
+
+        <div class="mt-6 text-sm text-gray-500 dark:text-gray-400">
+            ⭐⭐⭐⭐⭐ 4.6/5 Rating
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= CART ================= -->
+<div class="mt-12 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+    
+    <h2 class="text-2xl font-bold mb-4 text-gray-800 dark:text-white">
+        🛍 Your Cart
+    </h2>
+
+    <template x-if="cart.length === 0">
+        <p class="text-gray-500 dark:text-gray-400">Your cart is empty</p>
+    </template>
+
+    <template x-for="(item, index) in cart" :key="index">
+        <div class="flex justify-between items-center mb-3 border-b pb-2">
+            <span class="text-gray-800 dark:text-white"
+                x-text="item.name + ' - $' + item.price"></span>
+
+            <button @click="removeFromCart(index)"
+                class="text-red-500 hover:text-red-700">
+                Remove
+            </button>
+        </div>
+    </template>
+
+    <div class="mt-4 font-bold text-lg text-gray-800 dark:text-white">
+        Total: $<span x-text="total()"></span>
+    </div>
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="mt-16 bg-gray-800 text-gray-300">
+    <div class="max-w-7xl mx-auto px-6 py-10 grid md:grid-cols-4 gap-6">
+
+        <div>
+            <h3 class="font-bold text-white mb-3">GlowShop</h3>
+            <p class="text-sm">Your favorite beauty & lifestyle store.</p>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-white mb-3">Customer Service</h3>
+            <ul class="space-y-2 text-sm">
+                <li>Contact Us</li>
+                <li>Returns</li>
+                <li>Shipping</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-white mb-3">About</h3>
+            <ul class="space-y-2 text-sm">
+                <li>Our Story</li>
+                <li>Careers</li>
+                <li>Blog</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="font-bold text-white mb-3">Follow Us</h3>
+            <p class="text-sm">Instagram • TikTok • Pinterest</p>
+        </div>
+
+    </div>
+
+    <div class="text-center py-4 bg-gray-900 text-sm">
+        © 2026 GlowShop. All rights reserved.
+    </div>
+</footer>
+
+<script>
+function shop() {
+return {
+    dark: false,
+    products: [
+        { id: 1, name: "Verkoelende Gel Gezicht Masker en Koud Oogmasker", price: 19.99, img: "81WZ2-m9uxL._AC_AA360_.jpg" },
+        { id: 2, name: "ANUA Heartleaf Pore Control Cleansing Oil", price: 20, img: "61mlDucW5UL._AC_AA360_.jpg"},
+        { id: 3, name: "Shea Butter 24H Moisture Body Lotion Vanilla Cashmere", price: 26.99, img: "one.jpg" },
+        { id: 4, name: "TREE HUT SUGAR WATERMELON SCRUB 510g", price: 22.43, img: "71LxaTHEfiL._AC_SX300_SY300_QL70_ML2_.jpg" },
+        { id: 5, name: "OLAPLEX Nr. 7 Bondingsolie, 30 ml", price: 16.99, img: "71dKFHqmeLL._AC_AA360_.jpg" },
+        { id: 6, name: "Olaplex Nr. 6 Soepel Airless Pomp", price: 22.12, img: "61CcnD-1Q1L._AC_AA360_.jpg" }
+    ],
+    cart: [],
+    addToCart(product) {
+        this.cart.push(product)
+    },
+    removeFromCart(index) {
+        this.cart.splice(index, 1)
+    },
+    total() {
+        return this.cart.reduce((sum, item) => sum + item.price, 0)
+    }
+}
+}
+</script>
+
+</body>
+</html>
